@@ -1,0 +1,59 @@
+services:
+  dotnet-api:
+    build:
+      context: ./dotnet-api
+    container_name: dotnet-api
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  go-api:
+    build:
+      context: ./go-api
+    container_name: go-api
+    ports:
+      - "9090:9090"
+    networks:
+      - app-network
+
+  frontend:
+
+    build:
+      context: ./frontend
+
+    container_name: frontend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      - DOTNET_API_URL=http://dotnet-api:8080
+      - GO_API_URL=http://go-api:9090
+
+    depends_on:
+      - dotnet-api
+      - go-api
+
+    networks:
+      - app-network
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - app-network
+
+networks:
+
+  app-network:
+
+    name: app-network
+    driver: bridge
+
