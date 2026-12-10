@@ -21,7 +21,10 @@ services:
     image: YOUR_DOCKERHUB_USERNAME/dotnet-api:YOUR_SHA
     container_name: dotnet-api-container
 
-  go-api:
+  go-api-1:
     image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
-    container_name: go-api-container
+    container_name: go-api-container-1
 
+  go-api-2:
+    image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
+    container_name: go-api-container-2
